@@ -145,7 +145,7 @@ class OverlaySession(
             close()
             return
         }
-        val mirrored = runCatching { screen.build(this) }
+        val mirrored = runCatching { screen.buildMirror(this) }
             .onFailure { abyss.logger.w("Overlay ${screen.postEffect} mirror failed to build: $it") }
             .getOrDefault(emptyList())
         applyEffect()
@@ -191,6 +191,7 @@ class OverlaySession(
 
     private fun setHovered(element: PlaneElement?): Boolean {
         if (element === hovered) return false
+        if (element != null && element.key != hovered?.key) screen.sounds.hover?.let(player::playSound)
         hovered?.let { hover(it, false) }
         element?.let { hover(it, true) }
         hovered = element

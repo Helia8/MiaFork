@@ -150,6 +150,7 @@ class GuidePack(private val style: GuideStyle, private val images: GuideImages, 
             "FogDepthSpan" to GuideMap.Fog.DEPTH_SPAN,
             "BehindPage" to GuideAssets.BEHIND_PAGE_FROM,
             "CoverWidth" to l.coverWidth,
+            "ClipFade" to 0.0,
         )
     }
 
